@@ -16,6 +16,18 @@ from .c2pa import (
     read_ingredient_file
 )  # NOQA
 
+# Import MP4 fix utilities
+try:
+    from .mp4_fix import (
+        BadBMFFError,
+        sign_mp4_with_fix,
+        validate_mp4_structure,
+        diagnose_mp4_file
+    )
+    _MP4_FIX_AVAILABLE = True
+except ImportError:
+    _MP4_FIX_AVAILABLE = False
+
 # Re-export C2paError and its subclasses
 __all__ = [
     'Builder',
@@ -28,3 +40,12 @@ __all__ = [
     'sdk_version',
     'read_ingredient_file'
 ]
+
+# Add MP4 fix utilities if available
+if _MP4_FIX_AVAILABLE:
+    __all__.extend([
+        'BadBMFFError',
+        'sign_mp4_with_fix',
+        'validate_mp4_structure',
+        'diagnose_mp4_file'
+    ])
